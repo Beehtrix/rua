@@ -48,6 +48,16 @@ Use the examples from the [RUA release](https://github.com/Hebbian-Robotics/rua/
 that matches your installed station. For development on the current checkout,
 see [Install from source](docs/install-from-source.md).
 
+To have a coding agent guide setup of a physical SO-101, install the
+[`rua-setup` skill](cli/skills/rua-setup/SKILL.md):
+
+```sh
+npx skills add Hebbian-Robotics/rua --skill rua-setup
+```
+
+Then ask the agent to set up your arm with RUA. It checks the shared arm
+registry and helps with local calibration when needed.
+
 ## Build an agent
 
 | SDK | Install | Guide |
