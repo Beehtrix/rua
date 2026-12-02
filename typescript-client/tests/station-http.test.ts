@@ -241,7 +241,7 @@ test.each([
     expect(requested.map(({ url }) => url)).toEqual([
       `${expectedBase}/cameras`,
     ]);
-    expect(new URL(requested[0]!.url).host).toBe("station.example");
+    expect(new URL(requested[0]?.url ?? "").host).toBe("station.example");
   },
 );
 
