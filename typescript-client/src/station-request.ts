@@ -136,7 +136,14 @@ function stationResponseEffect<Result>(
 export function stationRouteUrl(base: string | URL, route: string): URL {
   const baseUrl = new URL(base);
   const prefix = baseUrl.pathname.replace(/\/+$/, "");
-  return new URL(`${prefix}${route}`, baseUrl);
+  // Assign `pathname` rather than resolving a new URL: a prefix such as `//rua` would otherwise be read as a
+  // network-path reference and replace the host.
+  const queryStart = route.indexOf("?");
+  const path = queryStart === -1 ? route : route.slice(0, queryStart);
+  baseUrl.pathname = `${prefix}${path}`;
+  baseUrl.search = queryStart === -1 ? "" : route.slice(queryStart);
+  baseUrl.hash = "";
+  return baseUrl;
 }
 
 /** Decode a JSON route response at the HTTP boundary. */

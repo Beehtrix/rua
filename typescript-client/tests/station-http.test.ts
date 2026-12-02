@@ -227,6 +227,24 @@ test.each([
   },
 );
 
+test.each([
+  ["https://station.example//rua/", "https://station.example//rua"],
+  [
+    "https://station.example//media.example",
+    "https://station.example//media.example",
+  ],
+])(
+  "station URL %s with a leading double slash keeps its host",
+  async (stationUrl, expectedBase) => {
+    const requested = stubFetch(() => Response.json([]));
+    await createStationHttpClient({ stationUrl }).cameraNames();
+    expect(requested.map(({ url }) => url)).toEqual([
+      `${expectedBase}/cameras`,
+    ]);
+    expect(new URL(requested[0]!.url).host).toBe("station.example");
+  },
+);
+
 test("station and media prefixes are kept independently, including for camera diagnostics", async () => {
   const requested = stubFetch((url) =>
     url.pathname === "/rua-station/media/status"
