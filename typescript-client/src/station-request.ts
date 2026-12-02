@@ -126,6 +126,19 @@ function stationResponseEffect<Result>(
   );
 }
 
+/**
+ * Resolve a route against a station or media base URL, keeping the base path.
+ *
+ * WHY: `new URL("/cameras", "https://host/prefix")` drops `/prefix`, which breaks
+ * stations served behind a reverse proxy path. Trailing slashes on the base are
+ * ignored, and the route's dynamic segments must already be percent-encoded.
+ */
+export function stationRouteUrl(base: string | URL, route: string): URL {
+  const baseUrl = new URL(base);
+  const prefix = baseUrl.pathname.replace(/\/+$/, "");
+  return new URL(`${prefix}${route}`, baseUrl);
+}
+
 /** Decode a JSON route response at the HTTP boundary. */
 export function stationParsedJsonEffect<Result>(
   url: StationUrl,
