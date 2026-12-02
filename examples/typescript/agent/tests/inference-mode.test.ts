@@ -90,7 +90,7 @@ test("inference mode availability depends on both the provider and the model", (
     unsupportedInferenceMode("anthropic", "claude-sonnet-5-5", "fast"),
   ).toContain("claude-sonnet-5-5");
   expect(
-    unsupportedInferenceMode("gemini", "gemini-4-argon", "fast"),
+    unsupportedInferenceMode("gemini", "gemini-4-neon", "fast"),
   ).toBeNull();
 });
 
